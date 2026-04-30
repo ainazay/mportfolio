@@ -30,6 +30,14 @@
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600;
   }
+
+  /* Navbar signature: bg-clip-text often clips script swashes; transparent stroke widens paint bounds (WebKit/Blink). */
+  .nav-brand-text {
+    @apply bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.04em transparent;
+    paint-order: stroke fill;
+  }
   
   .glass-effect {
     @apply bg-white/10 dark:bg-gray-800/10 backdrop-blur-md border border-white/20 dark:border-gray-700/20;

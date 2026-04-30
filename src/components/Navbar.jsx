@@ -53,10 +53,13 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-visible">
         <div className="flex items-center justify-between min-h-[5.5rem] md:min-h-[7.25rem] py-2 md:py-3 overflow-visible">
-          <Link to="/" className="shrink-0 overflow-visible pr-2 md:pr-3 -ml-0.5">
+          <Link
+            to="/"
+            className="shrink-0 overflow-visible pl-0.5 pr-6 sm:pr-8 md:pr-10 min-w-0 -ml-0.5"
+          >
             <motion.div
               whileHover={{ scale: 1.05 }}
-              className="text-6xl md:text-7xl font-normal text-gradient cursor-pointer font-signature inline-block overflow-visible pb-2 md:pb-2.5 leading-[1.25]"
+              className="text-6xl md:text-7xl font-normal nav-brand-text cursor-pointer font-signature inline-block overflow-visible pb-2 md:pb-3 leading-[1.3] [transform:translateZ(0)]"
               style={{ fontFamily: '"BastligaCustom", cursive' }}
             >
               Farheen Zaidi
