@@ -30,8 +30,9 @@ function App() {
 
   return (
     <Router>
+      {/* Navbar outside overflow-x-hidden so signature glyphs are not clipped */}
+      <Navbar />
       <div className="min-h-screen relative overflow-x-hidden">
-        <Navbar />
         <ThemeToggle darkMode={darkMode} setDarkMode={setDarkMode} />
 
         <Routes>
