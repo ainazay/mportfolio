@@ -1,7 +1,7 @@
 export const portfolioData = {
   hero: {
     name: "Farheen Zaidi",
-    title: "Hey, I'm Farheen!",
+    title: "Hey, I'm Farheennnn!",
     subtitle: "Artist | Graphic Designer | Event Planner",
     description: "I'm passionate about creating beautiful and meaningful experiences through art and design.",
     cta: {

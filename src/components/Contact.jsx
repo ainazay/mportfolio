@@ -31,14 +31,31 @@ const Contact = ({ data }) => {
         })
       })
 
-      if (!response.ok) {
-        throw new Error('Request failed')
+      const result = await response.json().catch(() => ({}))
+      const hasBody = result && Object.keys(result).length > 0
+      const ok =
+        response.ok &&
+        (!hasBody ||
+          result.success === true ||
+          result.success === 'true')
+
+      if (!ok) {
+        const hint =
+          typeof result.message === 'string' && result.message.trim()
+            ? ` ${result.message}`
+            : ''
+        throw new Error(hint || 'Request failed')
       }
 
       setFormData({ name: '', email: '', message: '' })
       setSubmitMessage('Message sent successfully.')
     } catch (error) {
-      setSubmitMessage('Could not send message right now. Please try again.')
+      const detail = error?.message?.trim()
+      setSubmitMessage(
+        detail
+          ? `Could not send: ${detail}`
+          : 'Could not send message right now. Please try again.'
+      )
     } finally {
       setIsSubmitting(false)
     }
