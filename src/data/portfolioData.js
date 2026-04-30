@@ -145,7 +145,9 @@ export const portfolioData = {
     title: "Let's Work Together",
     description: "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
     email: "nasirszaidi@hotmail.com",
-    /** FormSubmit form id from activation email (used instead of plain email for /ajax/...). */
+    /** Optional: https://web3forms.com — if set (or VITE_WEB3FORMS_ACCESS_KEY in Netlify), form uses Web3Forms instead of FormSubmit. */
+    web3formsAccessKey: "",
+    /** FormSubmit form id from activation email (FormSubmit only; ignored when web3forms key is set). */
     formSubmitKey: "3b8dc8793472d4606834519578cfe98e",
     phone: "+1 (555) 123-4567",
     social: {
