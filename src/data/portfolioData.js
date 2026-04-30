@@ -1,7 +1,7 @@
 export const portfolioData = {
   hero: {
     name: "Farheen Zaidi",
-    title: "Hey, I'm Farheennnn!",
+    title: "Hi, I'm Farheen!",
     subtitle: "Artist | Graphic Designer | Event Planner",
     description: "I'm passionate about creating beautiful and meaningful experiences through art and design.",
     cta: {
@@ -11,7 +11,8 @@ export const portfolioData = {
   },
   about: {
     title: "About Me",
-    description: "I'm a creative professional with a passion for bringing ideas to life through art and design. With years of experience in cake decoration, macarons, graphic design, and entrepreneurship, I bring a unique perspective to any project.",
+    description:
+      "I've always been happiest when I'm making something beautiful — whether that's arranging flowers for my home in Michigan, making a box of macarons, or the refining the little details that pull an event together. My path hasn't been a straight line: I started in pastry and on Etsy, grew into graphic design and custom vinyl gifts, and found I still love the same things — color, craft, and helping someone's idea feel real. These days I split my time between creative work and event planning, and I still get a kick out of projects that let me blend those worlds.",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop",
     timeline: [
       {
@@ -36,8 +37,9 @@ export const portfolioData = {
       },
       {
         year: "Present",
-        title: "Running several online marketplaces and event planning ",
-        description: "As my online businesses grew, I also found a newfound interest in event planning - both a social and creative outlet"
+        title: "Running several online marketplaces and event planning",
+        description:
+          "As my shops grew, I leaned into event planning too — it scratches the same creative itch, just on a bigger canvas, and I love being part of people's celebrations."
       }
     ]
   },
@@ -63,7 +65,7 @@ export const portfolioData = {
     {
       id: 3,
       image: "/images/PHOTO-2025-12-22-09-19-35 2.jpg",
-      caption: "Custom mugs featuring Arabic calligraphy on a grass display.",
+      caption: "Custom mugs featuring Arabic calligraphy",
       title: "Custom Calligraphy Mugs"
     },
     {
@@ -105,13 +107,13 @@ export const portfolioData = {
     {
       id: 10,
       image: "/images/PHOTO-2025-12-22-09-19-35 17.jpg",
-      caption: "Decorative gold mason jar with Alhamdulillah calligraphy and lace flower.",
+      caption: "Decorative gold mason jar with Arabic calligraphy and lace flower.",
       title: "Gold Calligraphy Jar"
     },
     {
       id: 11,
       image: "/images/Screenshot 2026-04-27 at 3.26.26 PM.png",
-      caption: "Romantic watercolor wedding artwork featuring a vintage just-married car.",
+      caption: "Watercolor wedding artwork featuring a vintage just-married car.",
       title: "Wedding Car Invitation Artwork"
     },
     {
@@ -123,20 +125,20 @@ export const portfolioData = {
     {
       id: 13,
       image: "/images/il_1588xN.7844016824_p7oe.jpg",
-      caption: "Product mockup featuring a Hokkaido wave graphic on a folded t-shirt.",
+      caption: "Hokkaido wave graphic on a folded t-shirt.",
       title: "Hokkaido Wave T-Shirt Mockup"
     },
     {
       id: 14,
       image: "/images/IMG_0049.jpg",
-      caption: "Fresh charcuterie-style platter with fruit, cheeses, crackers, and cherry tomatoes.",
-      title: "Artisan Fruit and Cheese Platter"
+      caption: "Fresh charcuterie platter with fruit, cheeses, crackers, and cherry tomatoes.",
+      title: "Artisan Event Fruit and Cheese Platter"
     },
     {
       id: 15,
       image: "/images/IMG_0091.JPG",
-      caption: "Ramadan and Eid dessert table setup with moon centerpiece, lantern lights, and sweets.",
-      title: "Ramadan Dessert Table Setup"
+      caption: "Festive table setup with backdrop, lanterns, and desserts I made.",
+      title: "Dessert Table Setup"
     }
   ],
   contact: {
