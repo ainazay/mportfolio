@@ -12,7 +12,7 @@ export const portfolioData = {
   about: {
     title: "About Me",
     description:
-      "I've always been happiest when I'm making something beautiful — whether that's arranging flowers for my home in Michigan, making a box of macarons, or the refining the little details that pull an event together. My path hasn't been a straight line: I started in pastry and on Etsy, grew into graphic design and custom vinyl gifts, and found I still love the same things — color, craft, and helping someone's idea feel real. These days I split my time between creative work and event planning, and I still get a kick out of projects that let me blend those worlds.",
+      "I've always been happiest when I'm making something beautiful - whether that's arranging flowers for my home in Michigan, baking a box of macarons, or refining the little details that pull an event together. My path hasn't been a straight line: I started in pastry and on Etsy, grew into graphic design and custom vinyl gifts, and found I love bringing anything from my mind into an idea I can hold and eventually gift! These days I split my time between creative work and event planning, and I still get a kick out of projects that let me blend those worlds.",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop",
     timeline: [
       {
