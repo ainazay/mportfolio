@@ -16,73 +16,43 @@ const Contact = ({ data }) => {
     setSubmitMessage('')
 
     try {
-      const web3Key =
-        import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ||
-        (typeof data.web3formsAccessKey === 'string' ? data.web3formsAccessKey.trim() : '')
+      const envKey = import.meta.env.VITE_FORMSUBMIT_KEY?.trim()
+      const dataKey = typeof data.formSubmitKey === 'string' ? data.formSubmitKey.trim() : ''
+      const endpoint = envKey || dataKey || data.email.trim()
+      const pageUrl =
+        typeof window !== 'undefined' ? window.location.href : 'https://farheensportfolio.netlify.app/'
 
-      if (web3Key) {
-        const wRes = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify({
-            access_key: web3Key,
-            subject: `Portfolio inquiry from ${formData.name}`,
-            from_name: 'Farheen portfolio',
-            name: formData.name,
-            email: formData.email,
-            message: formData.message
-          })
+      const response = await fetch(`https://formsubmit.co/ajax/${endpoint}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _replyto: formData.email,
+          _url: pageUrl,
+          _subject: `Portfolio inquiry from ${formData.name}`,
+          _captcha: 'false'
         })
-        const wJson = await wRes.json().catch(() => ({}))
-        if (!wJson.success) {
-          const msg =
-            typeof wJson.message === 'string' && wJson.message.trim()
-              ? wJson.message
-              : 'Request failed'
-          throw new Error(msg)
-        }
-      } else {
-        const envKey = import.meta.env.VITE_FORMSUBMIT_KEY?.trim()
-        const dataKey = typeof data.formSubmitKey === 'string' ? data.formSubmitKey.trim() : ''
-        const endpoint = envKey || dataKey || data.email.trim()
-        const pageUrl =
-          typeof window !== 'undefined' ? window.location.href : 'https://farheensportfolio.netlify.app/'
+      })
 
-        const response = await fetch(`https://formsubmit.co/ajax/${endpoint}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            message: formData.message,
-            _replyto: formData.email,
-            _url: pageUrl,
-            _subject: `Portfolio inquiry from ${formData.name}`,
-            _captcha: 'false'
-          })
-        })
+      const result = await response.json().catch(() => ({}))
+      const hasBody = result && Object.keys(result).length > 0
+      const ok =
+        response.ok &&
+        (!hasBody ||
+          result.success === true ||
+          result.success === 'true')
 
-        const result = await response.json().catch(() => ({}))
-        const hasBody = result && Object.keys(result).length > 0
-        const ok =
-          response.ok &&
-          (!hasBody ||
-            result.success === true ||
-            result.success === 'true')
-
-        if (!ok) {
-          const hint =
-            typeof result.message === 'string' && result.message.trim()
-              ? result.message.trim()
-              : ''
-          throw new Error(hint || 'Request failed')
-        }
+      if (!ok) {
+        const hint =
+          typeof result.message === 'string' && result.message.trim()
+            ? result.message.trim()
+            : ''
+        throw new Error(hint || 'Request failed')
       }
 
       setFormData({ name: '', email: '', message: '' })
